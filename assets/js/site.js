@@ -183,7 +183,7 @@ var HAPPYDAYZ = {
       if (clash) {
         if (slotWarn) {
           slotWarn.textContent = 'That slot is already booked — an approved booking runs at ' + clash.time +
-            ' on ' + demo.prettyDate(date) + '. Please pick another time.';
+            ' on ' + demo.prettyDate(clash.date || date) + '. Please pick another time.';
           slotWarn.classList.add('show');
         }
         if (slotOk) { slotOk.classList.remove('show'); }
@@ -227,7 +227,7 @@ var HAPPYDAYZ = {
       var clash = demo ? demo.slotTaken(date, time, dur.id) : null;
       if (clash) {
         return fail('That slot is already booked — an approved booking runs at ' + clash.time +
-          ' on ' + demo.prettyDate(date) + '. Please pick another time.');
+          ' on ' + demo.prettyDate(clash.date || date) + '. Please pick another time.');
       }
       var saved = null;
       if (demo) {

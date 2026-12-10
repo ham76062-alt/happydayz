@@ -177,7 +177,7 @@
       var clash = demo.slotTaken(date, time, dur.id);
       if (clash) {
         return fail('That slot is already booked — an approved booking runs at ' + clash.time +
-          ' on ' + demo.prettyDate(date) + '. Please pick another time.');
+          ' on ' + demo.prettyDate(clash.date || date) + '. Please pick another time.');
       }
       var saved = demo.addManualRequest({
         name: name, phone: phone, date: date, time: time,

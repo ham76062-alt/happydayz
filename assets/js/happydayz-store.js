@@ -178,23 +178,31 @@
   }
 
   /* ---------- slot check ----------
-     A slot is taken when an Approved request on the same date overlaps
-     the requested start time + duration. */
+     A slot is taken when an Approved request overlaps the requested
+     start time + duration. Times are compared as absolute instants, not
+     minutes within one day, so a booking that runs past midnight —
+     e.g. 23:00 for 2 hours, ending 01:00 — is correctly checked against
+     the next day's early bookings too. */
   function overlaps(aStart, aEnd, bStart, bEnd) {
     return aStart < bEnd && bStart < aEnd;
+  }
+  function absStart(date, time) {
+    var dp = String(date || '').split('-');
+    var tp = String(time || '00:00').split(':');
+    return new Date(+dp[0], (+dp[1] || 1) - 1, +dp[2] || 1, +tp[0] || 0, +tp[1] || 0).getTime();
   }
   function slotTaken(date, time, durationId) {
     var data = load();
     var durs = getDurations();
     var dur = durs.filter(function (d) { return d.id === durationId; })[0] || durs[0];
-    var start = timeToMins(time);
-    var end = start + dur.mins;
+    var start = absStart(date, time);
+    var end = start + dur.mins * 60000;
     var clash = null;
     data.requests.forEach(function (r) {
-      if (r.status !== 'Approved' || r.date !== date) { return; }
+      if (r.status !== 'Approved') { return; }
       var rDur = durs.filter(function (d) { return d.id === r.duration; })[0] || durs[0];
-      var rStart = timeToMins(r.time);
-      var rEnd = rStart + rDur.mins;
+      var rStart = absStart(r.date, r.time);
+      var rEnd = rStart + rDur.mins * 60000;
       if (overlaps(start, end, rStart, rEnd)) { clash = r; }
     });
     return clash;
