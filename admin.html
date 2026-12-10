@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Dashboard — Happy Dayz Lounge (Demo)</title>
+<meta name="description" content="Demo staff dashboard for Happy Dayz Lounge, Tamale. Booking requests and contact enquiries are stored in this browser only.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Staff Dashboard — Happy Dayz Lounge (Demo)">
+<meta property="og:description" content="Demo staff dashboard for Happy Dayz Lounge, Tamale. Booking requests and contact enquiries are stored in this browser only.">
+<meta property="og:site_name" content="Happy Dayz Lounge">
+<meta name="theme-color" content="#12100e">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+      <span class="js-venue-location">Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</span>
+      <span class="tb-right"><span><a class="js-venue-phone" href="tel:0530773301">053 077 3301</a></span><span>Pitch bookings: <a class="js-pitch-phone" href="tel:0596517928">059 651 7928</a></span></span>
+    </div></div>
+    <header class="site-header"><div class="wrap">
+      <a class="wordmark" href="index.html"><span class="h-mark">H</span>APPY DAYZ <span style="letter-spacing:.1em">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html">Experiences</a><a href="dining.html">Dining</a><a href="football.html">Football</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a class="btn" href="football.html">Book the Pitch</a></nav>
+    </div></header>
+<main>
+<section class="page-hero"><div class="wrap">
+    <p class="eyebrow">Staff Dashboard</p>
+    <h1>Staff Dashboard <span class="demo-badge">Demo</span></h1>
+    <p>Booking requests, contact enquiries, venue details and events for Happy Dayz Lounge. Demo only — everything is stored in this browser, not in a real database.</p>
+  </div></section>
+<section class="section"><div class="wrap">
+    <div class="demo-notice reveal"><b>DEMO —</b> This dashboard is a demonstration. Booking requests, messages, venue details and events are stored in this browser only (localStorage key <b>happydayz-demo-v1</b>). There is no database and no server connection. A real, shared version would need a Supabase project and an admin email.</div>
+
+    <div class="admin-login reveal" id="adminLogin">
+      <form class="form-card" id="loginForm" novalidate style="background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow)">
+        <div class="form-error" role="alert"></div>
+        <div class="field"><label for="lg-email">Email address</label><input id="lg-email" name="email" type="email" autocomplete="username" placeholder="you@example.com"></div>
+        <div class="field"><label for="lg-pass">Password</label><input id="lg-pass" name="password" type="password" autocomplete="current-password" placeholder="Any password"></div>
+        <button class="btn block" type="submit">Sign In to Dashboard</button>
+        <p class="hint" style="text-align:center;margin-top:12px">Demo login — any email and password will open the dashboard.</p>
+      </form>
+    </div>
+
+    <div id="adminDash" style="display:none">
+      <div class="admin-bar reveal">
+        <div><b>Happy Dayz Lounge</b> — staff dashboard <span class="demo-badge">Demo</span></div>
+        <div><span id="adminWho" style="color:var(--muted);font-size:.9rem"></span> &nbsp; <button class="btn small dark" id="adminLogout" type="button">Sign out</button></div>
+      </div>
+
+      <div class="admin-tabs reveal">
+        <button class="admin-tab active" data-tab="requests" type="button">Booking Requests</button>
+        <button class="admin-tab" data-tab="enquiries" type="button">Contact Enquiries</button>
+        <button class="admin-tab" data-tab="events" type="button">Events</button>
+        <button class="admin-tab" data-tab="venue" type="button">Venue Details</button>
+      </div>
+
+      <div class="admin-panel reveal" id="panel-requests">
+        <h2>Pitch booking requests</h2>
+        <p class="admin-note">Approve a request to mark its slot as booked — the booking form will then warn visitors that the slot is taken. Decline it to free the slot. Requests marked &ldquo;Demo sample&rdquo; are sample entries, not real bookings.</p>
+        <div class="admin-stats">
+          <div class="admin-stat"><b id="statNew">0</b><span>New</span></div>
+          <div class="admin-stat"><b id="statApproved">0</b><span>Approved</span></div>
+          <div class="admin-stat"><b id="statDeclined">0</b><span>Declined</span></div>
+        </div>
+        <div class="admin-filters">
+          <div class="field"><label for="reqStatusFilter">Filter by status</label><select id="reqStatusFilter"><option value="all">All statuses</option><option value="New">New</option><option value="Approved">Approved</option><option value="Declined">Declined</option></select></div>
+          <div class="field"><label for="reqDateFilter">Filter by date</label><input id="reqDateFilter" type="date"></div>
+        </div>
+        <form class="form-card" id="manualBookingForm" novalidate>
+          <h3>Add a booking manually</h3>
+          <p class="admin-note">For bookings taken by phone or in person. The booking is saved as <b>Approved</b> straight away, so the slot is blocked on the Football page at once.</p>
+          <div class="form-error" role="alert"></div>
+          <div class="admin-ok" id="mbOk" role="status"></div>
+          <div class="form-grid">
+            <div class="field"><label for="mb-date">Date *</label><input id="mb-date" name="date" type="date" required></div>
+            <div class="field"><label for="mb-time">Start time *</label><select id="mb-time" name="time" required><option value="">Choose a start time</option><option value="08:00">08:00</option><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option><option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option><option value="20:00">20:00</option><option value="21:00">21:00</option></select></div>
+            <div class="field full"><label>Duration *</label>
+              <div class="dur-grid">
+                <div class="dur-card"><input type="radio" id="mb-dur-1h" name="mb-duration" value="1h" checked><label for="mb-dur-1h"><b>1 hour</b><span data-price-for="1h">GH&cent;300</span></label></div>
+                <div class="dur-card"><input type="radio" id="mb-dur-1h30" name="mb-duration" value="1h30"><label for="mb-dur-1h30"><b>1 hour 30 mins</b><span data-price-for="1h30">GH&cent;400</span></label></div>
+                <div class="dur-card"><input type="radio" id="mb-dur-2h" name="mb-duration" value="2h"><label for="mb-dur-2h"><b>2 hours</b><span data-price-for="2h">GH&cent;500</span></label></div>
+              </div>
+              <p class="price-line" id="mbPrice">Total: <b>GH&cent;300</b> <small>for 1 hour &middot; pay at the venue</small></p>
+            </div>
+            <div class="field"><label for="mb-name">Guest name *</label><input id="mb-name" name="name" type="text" autocomplete="name" placeholder="Guest&rsquo;s full name" required></div>
+            <div class="field"><label for="mb-phone">Phone number *</label><input id="mb-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 024 000 0000" required></div>
+            <div class="field full"><label for="mb-notes">Notes</label><textarea id="mb-notes" name="notes" rows="3" placeholder="Anything to note about this booking (optional)"></textarea></div>
+            <div class="field full"><button class="btn block" type="submit">Add Booking (Approved)</button></div>
+          </div>
+        </form>
+        <p id="reqEmpty" style="display:none;color:var(--muted)">No booking requests match the filters yet. New requests from the Football page will appear here.</p>
+        <table class="admin-table">
+          <thead><tr><th>Reference</th><th>Name</th><th>Date &amp; time</th><th>Submitted</th><th>Notes</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="reqBody"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-panel reveal" id="panel-enquiries" style="display:none">
+        <h2>Contact enquiries</h2>
+        <p class="admin-note">Messages sent from the Contact page. Mark each one done once you have replied to the guest.</p>
+        <p id="enqEmpty" style="display:none;color:var(--muted)">No messages yet. New messages from the Contact page will appear here.</p>
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Message</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="enqBody"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-panel reveal" id="panel-venue" style="display:none">
+        <h2>Venue details</h2>
+        <p class="admin-note">Edit the venue&rsquo;s details here. Saving updates the public pages straight away — in this browser only (demo). The starting values are the venue&rsquo;s verified details.</p>
+        <form class="form-card" id="venueForm" novalidate>
+          <div class="form-error" role="alert"></div>
+          <div class="form-grid">
+            <div class="field"><label for="vf-phone">Venue phone *</label><input id="vf-phone" name="phone" type="tel" required></div>
+            <div class="field"><label for="vf-pitch-phone">Pitch bookings phone *</label><input id="vf-pitch-phone" name="pitchPhone" type="tel" required></div>
+            <div class="field full"><label for="vf-location">Location *</label><input id="vf-location" name="location" type="text" required></div>
+            <div class="field"><label for="vf-pluscode">Plus code</label><input id="vf-pluscode" name="plusCode" type="text"></div>
+            <div class="field full"><label for="vf-desc">Short description *</label><textarea id="vf-desc" name="description" rows="3" required></textarea></div>
+          </div>
+          <h3 style="margin:22px 0 12px">Pitch prices (GH&cent;)</h3>
+          <div class="form-grid cols-3">
+            <div class="field"><label for="vf-price-1h">1 hour *</label><input id="vf-price-1h" name="price1h" type="number" min="1" step="1" required></div>
+            <div class="field"><label for="vf-price-1h30">1 hour 30 mins *</label><input id="vf-price-1h30" name="price1h30" type="number" min="1" step="1" required></div>
+            <div class="field"><label for="vf-price-2h">2 hours *</label><input id="vf-price-2h" name="price2h" type="number" min="1" step="1" required></div>
+          </div>
+          <p class="hint">Prices are from the venue&rsquo;s own Sports Complex flyer, 5 March 2025. Monthly booking stays as published — call the pitch bookings number.</p>
+          <div style="margin-top:18px"><button class="btn" type="submit">Save Venue Details</button> <span class="admin-saved" id="venueSaved"></span></div>
+        </form>
+        <div style="margin-top:26px">
+          <button class="btn dark" id="resetDemo" type="button">Reset demo data</button>
+          <span class="admin-saved" id="resetSaved"></span>
+          <p class="hint" style="margin-top:10px">Resetting clears all booking requests, messages, events and venue changes saved in this browser and restores the sample entries and the venue&rsquo;s published details.</p>
+        </div>
+      </div>
+
+      <div class="admin-panel reveal" id="panel-events" style="display:none">
+        <h2>Events</h2>
+        <p class="admin-note">Add events here and they show on the public Events page — in this browser only (demo). Edit or delete an event below to change what visitors see.</p>
+        <form class="form-card" id="eventForm" novalidate>
+          <h3 id="evFormTitle">Add an event</h3>
+          <div class="form-error" role="alert"></div>
+          <div class="admin-ok" id="evOk" role="status"></div>
+          <input type="hidden" id="evEditId" value="">
+          <div class="form-grid">
+            <div class="field"><label for="ev-title">Event title *</label><input id="ev-title" name="title" type="text" placeholder="e.g. Live music night" required></div>
+            <div class="field"><label for="ev-date">Date *</label><input id="ev-date" name="date" type="date" required></div>
+            <div class="field"><label for="ev-time">Time</label><input id="ev-time" name="time" type="time"></div>
+            <div class="field"><label for="ev-image">Picture</label><input id="ev-image" name="image" type="file" accept="image/*"><p class="hint">Photos under about 1 MB work best — very large photos may not fit demo storage. The photo is stored in this browser only.</p><p class="hint" id="evImgWarn" style="color:var(--gold-soft)"></p><img id="evImgPreview" class="event-preview" alt="Chosen event photo preview" style="display:none"></div>
+            <div class="field full"><label for="ev-details">Details</label><textarea id="ev-details" name="details" rows="4" placeholder="What is happening, who it is for, entry details — anything visitors should know"></textarea></div>
+            <div class="field full"><button class="btn block" type="submit" id="evSubmit">Add Event</button>
+            <p style="text-align:center;margin-top:10px"><button class="btn ghost-dark small" type="button" id="evCancel" style="display:none">Cancel editing</button></p></div>
+          </div>
+        </form>
+        <h3>Saved events</h3>
+        <p id="eventEmpty" style="display:none;color:var(--muted)">No events added yet. Events you add here will appear on the public Events page.</p>
+        <div id="eventAdminList"></div>
+      </div>
+    </div>
+  </div></section>
+
+</main>
+<footer class="site-footer"><div class="wrap foot-grid">
+      <div>
+        <a class="wordmark" href="index.html"><span class="h-mark">H</span>APPY DAYZ <span style="letter-spacing:.1em">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
+        <p style="margin-top:16px" class="js-venue-desc">A lounge, restaurant, pool bar and nightclub in Tamale — good times, great food and unforgettable moments, with a swimming pool, garden spaces and an AstroTurf football pitch.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener" aria-label="Happy Dayz Lounge on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener" aria-label="Happy Dayz Lounge on Facebook (page)" style="font-family:var(--sans);font-size:.8rem;width:auto;padding:0 12px;border-radius:999px">Facebook</a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="experiences.html">Experiences</a></li>
+          <li><a href="dining.html">Dining</a></li>
+          <li><a href="football.html">Football Pitch</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Experiences</h4>
+        <ul>
+          <li><a href="experiences.html">Lounge</a></li>
+          <li><a href="experiences.html">Restaurant &amp; Dining</a></li>
+          <li><a href="experiences.html">Swimming Pool</a></li>
+          <li><a href="football.html">AstroTurf Football Pitch</a></li>
+          <li><a href="experiences.html">Garden &amp; Social Spaces</a></li>
+          <li><a href="experiences.html">Hookah Lounge</a></li>
+          <li><a href="experiences.html">Photo Shoots</a></li>
+          <li><a href="experiences.html">Nightlife &amp; Entertainment</a></li>
+          <li><a href="experiences.html">Sports &amp; Recreation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li class="js-venue-location">Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</li>
+          <li><a class="js-venue-phone" href="tel:0530773301">053 077 3301</a> (venue)</li>
+          <li><a class="js-pitch-phone" href="tel:0596517928">059 651 7928</a> (pitch bookings)</li>
+          <li><a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener">Facebook</a></li>
+          <li>Opening hours to be confirmed — please call us</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><div class="wrap">
+      <span>&copy; <span id="year">2026</span> Happy Dayz Lounge, Tamale. All rights reserved.</span>
+      <span><a href="https://maps.app.goo.gl/p6omhWswozaVAtBa8" target="_blank" rel="noopener">Get Directions</a> &nbsp;&middot;&nbsp; <a href="admin.html">Staff login</a></span>
+    </div></div></footer>
+    <a class="wa-float" href="#" data-wa data-wa-msg="Hello Happy Dayz Lounge!" aria-label="Chat with Happy Dayz Lounge on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 24.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.6 1.2 1.2-4.4-.3-.4C5.4 20.7 4.9 19 4.9 17.3 4.9 11.2 9.9 6.2 16 6.2S27.1 11.2 27.1 17.3 22.1 27.5 16 27.5zm6.3-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.6 5.7 5 3.4 1.4 3.4 1 4 .9.6-.1 2-0.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg></a>
+    <script src="assets/js/happydayz-store.js"></script>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body></html>
