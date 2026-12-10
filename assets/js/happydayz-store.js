@@ -36,7 +36,7 @@
     pitchPhone: '059 651 7928',
     location: 'Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale',
     plusCode: '947F+XF Tamale',
-    description: 'A lounge, restaurant, pool bar and nightclub in Tamale — good times, great food and unforgettable moments, with a swimming pool, garden spaces and an AstroTurf football pitch.',
+    description: 'A lounge, restaurant, pool bar and nightclub in Tamale — good times, great food and unforgettable moments, with a swimming pool, garden spaces and a football pitch.',
     prices: { '1h': 300, '1h30': 400, '2h': 500 }
   };
 

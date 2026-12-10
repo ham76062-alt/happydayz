@@ -130,6 +130,22 @@ var HAPPYDAYZ = {
     revealEls.forEach(function (el) { el.classList.add('in'); revealDone(el); });
   }
 
+  /* ---- Landing on #book must show the form at once ----
+     A #book anchor jump can land before the reveal observer has
+     fired for the form, leaving it invisible. Reveal it at once
+     when the page loads (or navigates) with #book in the URL. */
+  function revealBook() {
+    document.querySelectorAll('#book .reveal').forEach(function (el) {
+      el.style.transitionDelay = '';
+      el.classList.add('in');
+      revealDone(el);
+    });
+  }
+  if (window.location.hash === '#book') { revealBook(); }
+  window.addEventListener('hashchange', function () {
+    if (window.location.hash === '#book') { revealBook(); }
+  });
+
   /* ---- Date minimums (no past dates) ---- */
   var today = new Date().toISOString().split('T')[0];
   document.querySelectorAll('input[type="date"]').forEach(function (inp) {
@@ -223,7 +239,7 @@ var HAPPYDAYZ = {
       }
       var ref = saved ? saved.ref : 'HDZ-' + date.replace(/-/g, '');
       var msg = [
-        'Hello Happy Dayz Lounge, I would like to book the AstroTurf pitch.',
+        'Hello Happy Dayz Lounge, I would like to book the football pitch.',
         '',
         'Booking reference: ' + ref,
         'Name: ' + name,
@@ -420,7 +436,7 @@ var HAPPYDAYZ = {
   });
 })();
 
-/* ---- Home hero slideshow (2 photos, crossfade every 5 seconds) ----
+/* ---- Home hero slideshow (4 photos, crossfade every 5 seconds) ----
    Same pattern as the clinic sites: stacked images, the active one
    gets .on (opacity 1, 1s crossfade). Headline/buttons sit above
    both slides and never move. Arrow buttons switch manually and
