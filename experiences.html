@@ -1,91 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Experiences — Happy Dayz Lounge, Tamale</title>
-<meta name="description" content="Nine experiences at Happy Dayz Lounge in Tamale: lounge, restaurant and dining, swimming pool, football pitch, garden spaces, hookah lounge, photo shoots, nightlife and sports.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Experiences — Happy Dayz Lounge, Tamale">
-<meta property="og:description" content="Nine experiences at Happy Dayz Lounge in Tamale: lounge, restaurant and dining, swimming pool, football pitch, garden spaces, hookah lounge, photo shoots, nightlife and sports.">
-<meta property="og:site_name" content="Happy Dayz Lounge">
-<meta name="theme-color" content="#12100e">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Experiences — Happy Dayz Lounge</title>
+<meta name="description" content="Happy Dayz Lounge in Tamale — a lounge, restaurant, pool bar, hookah lounge and nightclub with a swimming pool, garden and park spaces, photo-shoot spots and a football pitch. Good times. Great food. Unforgettable moments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/leaflet.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-      <span class="js-venue-location">Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</span>
-      <span class="tb-right"><span><a class="js-venue-phone" href="tel:0530773301">053 077 3301</a></span><span>Pitch bookings: <a class="js-pitch-phone" href="tel:0596517928">059 651 7928</a></span></span>
+      <span>Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</span>
+      <span class="tb-right"><span><a href="tel:0530773301">Order food: 053 077 3301</a></span><span><a href="tel:0596517928">Pitch bookings: 059 651 7928</a></span></span>
     </div></div>
     <header class="site-header"><div class="wrap">
-      <a class="wordmark" href="index.html"><span class="h-mark">H</span>APPY DAYZ <span style="letter-spacing:.1em">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
+      <a class="wordmark" href="index.html" data-page="home"><span class="h-mark">H</span>APPY DAYZ <span class="lounge-mark">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="experiences.html" class="active">Experiences</a><a href="dining.html">Dining</a><a href="football.html">Football Pitch</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a class="btn" href="football.html#book">Book the Pitch</a></nav>
+      <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-page="home">Home</a><a href="dining.html" data-page="dining">Order Food</a><a href="football.html" data-page="football">Football Pitch</a><a href="experiences.html" data-page="experiences">Experiences</a><a href="events.html" data-page="events">Events</a><a href="about.html" data-page="about">About</a><a href="gallery.html" data-page="gallery">Gallery</a><a href="contact.html" data-page="contact">Contact</a><a class="btn" href="dining.html#order" data-page="dining">Order Food</a></nav>
     </div></header>
 <main>
+<section class="page active" id="page-experiences" data-title="Experiences — Happy Dayz Lounge">
 <section class="page-hero"><div class="wrap">
     <p class="eyebrow">Experiences</p>
     <h1>Nine ways to enjoy Happy Dayz</h1>
-    <p>A lounge, a restaurant, a pool, a pitch, gardens, hookah, photo shoots, nightlife and sport — all in one venue in Tamale.</p>
+    <p>A lounge, a restaurant, a pool, a pitch, gardens and park spaces, hookah, nightlife, sport and photo shoots — all in one venue in Tamale.</p>
   </div></section>
 <section class="section"><div class="wrap">
     <div class="exp-grid">
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/neon-sign-grass-wall.jpg" alt="The Happy Dayz Lounge neon sign on the green grass wall" loading="lazy"></div>
-      <div class="card-body"><h3>Lounge</h3><p class="desc">Relax in the lounge — the heart of Happy Dayz, under the neon sign. Comfortable seating, good company, and the venue at its most relaxed.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html">View Gallery</a></div></div>
+      <div class="img-wrap"><img src="assets/images/neon-sign-grass-wall.webp" alt="The Happy Dayz Lounge neon sign on the green grass wall" loading="lazy"></div>
+      <div class="card-body"><h3>Lounge</h3><p class="desc">Relax in the lounge — the heart of Happy Dayz, under the neon sign. Comfortable seating, good company, and the venue at its most relaxed.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html" data-page="gallery">View Gallery</a></div></div>
     </article>
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/dining-room-feel-good-jan2024.jpg" alt="The dining room at Happy Dayz Lounge, with the I FEEL GOOD TODAY wall" loading="lazy"></div>
-      <div class="card-body"><h3>Restaurant &amp; Dining</h3><p class="desc">Local favourites and more, served in the dining room and outdoors. See the Dining page for the dishes served at Happy Dayz.</p><div class="card-actions"><a class="btn ghost-dark small" href="dining.html">See Dining</a></div></div>
+      <div class="img-wrap"><img src="assets/images/dining-room-feel-good-jan2024.webp" alt="The dining room at Happy Dayz Lounge, with the I FEEL GOOD TODAY wall" loading="lazy"></div>
+      <div class="card-body"><h3>Restaurant &amp; Dining</h3><p class="desc">Local favourites and more, served in the dining room and outdoors. See the Dining page for the dishes served at Happy Dayz.</p><div class="card-actions"><a class="btn small" href="dining.html#order" data-page="dining">Order Food</a></div></div>
     </article>
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/04-pool-swimming.jpg" alt="Guests swimming in the pool at Happy Dayz Lounge" loading="lazy"></div>
-      <div class="card-body"><h3>Swimming Pool &amp; Outdoor Leisure</h3><p class="desc">Cool off in the pool, with outdoor leisure areas all around it — terraces, loungers and open space for the whole day.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html">View Gallery</a></div></div>
+      <div class="img-wrap"><img src="assets/images/04-pool-swimming.webp" alt="Guests swimming in the pool at Happy Dayz Lounge" loading="lazy"></div>
+      <div class="card-body"><h3>Swimming Pool &amp; Outdoor Leisure</h3><p class="desc">Cool off in the pool, with outdoor leisure areas all around it — terraces, loungers and open space for the whole day.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html" data-page="gallery">View Gallery</a></div></div>
     </article>
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/06-football-pitch.jpg" alt="The football pitch at Happy Dayz Lounge" loading="lazy"></div>
-      <div class="card-body"><h3>Football Pitch</h3><p class="desc">A fenced football pitch for training sessions and games with friends. Book by the hour — 1 hour <span data-price-for="1h">GH&cent;300</span>, 1 hour 30 mins <span data-price-for="1h30">GH&cent;400</span>, 2 hours <span data-price-for="2h">GH&cent;500</span>. Monthly booking is available.</p><div class="card-actions"><a class="btn small" href="football.html#book">Book the Pitch</a></div></div>
+      <div class="img-wrap"><img src="assets/images/06-football-pitch.webp" alt="The football pitch at Happy Dayz Lounge" loading="lazy"></div>
+      <div class="card-body"><h3>Football Pitch</h3><p class="desc">A fenced football pitch for training sessions and games with friends. Book by the hour — 1 hour GH₵300, 1 hour 30 mins GH₵400, 2 hours GH₵500. Monthly booking is available.</p><div class="card-actions"><a class="btn small" href="football.html#book" data-page="football">Book the Pitch</a></div></div>
     </article>
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/09-garden-terrace.jpg" alt="The artificial-grass garden terrace at Happy Dayz Lounge" loading="lazy"></div>
-      <div class="card-body"><h3>Garden &amp; Social Spaces</h3><p class="desc">Garden terraces and open social spaces made for meeting friends, family gatherings and relaxed afternoons.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html">View Gallery</a></div></div>
+      <div class="img-wrap"><img src="assets/images/09-garden-terrace.webp" alt="The artificial-grass garden terrace at Happy Dayz Lounge" loading="lazy"></div>
+      <div class="card-body"><h3>Garden &amp; Social Spaces</h3><p class="desc">Garden terraces and open social spaces made for meeting friends, family gatherings and relaxed afternoons.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html" data-page="gallery">View Gallery</a></div></div>
     </article>
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/15-night-event-pitch.jpg" alt="A night event crowd on the football pitch at Happy Dayz Lounge" loading="lazy"></div>
-      <div class="card-body"><h3>Nightlife &amp; Entertainment</h3><p class="desc">Nights at Happy Dayz — events, music and the crowd under the lights. Follow the Facebook page for the latest nights and events.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html">View Gallery</a></div></div>
+      <div class="img-wrap"><img src="assets/images/15-night-event-pitch.webp" alt="A night event crowd on the football pitch at Happy Dayz Lounge" loading="lazy"></div>
+      <div class="card-body"><h3>Nightlife &amp; Entertainment</h3><p class="desc">Nights at Happy Dayz — events, music and the crowd under the lights. Follow the Facebook page for the latest nights and events.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html" data-page="gallery">View Gallery</a></div></div>
     </article>
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/08-pool-snooker.jpg" alt="A guest playing pool on the terrace at Happy Dayz Lounge" loading="lazy"></div>
-      <div class="card-body"><h3>Sports &amp; Recreation</h3><p class="desc">More ways to play — pool on the terrace, football on the pitch, and swimming in the pool.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html">View Gallery</a></div></div>
+      <div class="img-wrap"><img src="assets/images/08-pool-snooker.webp" alt="A guest playing pool on the terrace at Happy Dayz Lounge" loading="lazy"></div>
+      <div class="card-body"><h3>Sports &amp; Recreation</h3><p class="desc">More ways to play — pool on the terrace, football on the pitch, and swimming in the pool.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html" data-page="gallery">View Gallery</a></div></div>
     </article>
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/12-hookah.jpg" alt="Hookah on a terrace table at Happy Dayz Lounge" loading="lazy"></div>
-      <div class="card-body"><h3>Hookah Lounge</h3><p class="desc">Happy Dayz Lounge is also a hookah lounge — enjoy hookah with friends on the terrace, by the pool or in the lounge.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html">View Gallery</a></div></div>
+      <div class="img-wrap"><img src="assets/images/12-hookah.webp" alt="Hookah on a terrace table at Happy Dayz Lounge" loading="lazy"></div>
+      <div class="card-body"><h3>Hookah Lounge</h3><p class="desc">Happy Dayz is also a hookah lounge. Settle in on the terrace with friends, food and drinks, and take the evening slowly.</p><div class="card-actions"><a class="btn ghost-dark small" href="gallery.html" data-page="gallery">View Gallery</a></div></div>
     </article>
       <article class="exp-card reveal">
-      <div class="img-wrap"><img src="assets/photos/photoshoot-portrait-purple.jpg" alt="A photo shoot at Happy Dayz Lounge" loading="lazy"></div>
-      <div class="card-body"><h3>Photo Shoots</h3><p class="desc">People come to Happy Dayz for photo shoots — the pool, murals, garden and pitch make favourite backdrops. The venue welcomes photo shoots; contact us to arrange one.</p><div class="card-actions"><a class="btn ghost-dark small" href="contact.html">Contact Us</a></div></div>
+      <div class="img-wrap"><img src="assets/images/photo-shoot-portrait.webp" alt="A woman in a white dress posing for a photo shoot against a purple background" loading="lazy" style="object-position:center 15%"></div>
+      <div class="card-body"><h3>Photo Shoots</h3><p class="desc">People come to Happy Dayz to do photo shoots — the neon sign, the butterfly and palm murals, the pool and the garden all make the backdrop. Ask the venue about shooting here.</p><div class="card-actions"><a class="btn ghost-dark small" href="contact.html" data-page="contact">Ask the Venue</a></div></div>
     </article>
     </div>
-    <div class="sec-head reveal" style="margin-top:64px"><p class="eyebrow">Garden &amp; outdoor spaces</p><h2>More of the outdoors</h2><p>The garden, the pool and the front of the venue — more real photographs of the outdoor spaces at Happy Dayz.</p><div class="gold-rule"></div></div>
-    <div class="photo-strip">
-      <figure class="reveal"><img src="assets/photos/pool-blue-sky-wide.jpg" alt="The swimming pool at Happy Dayz Lounge under a blue sky, with the lounge building" loading="lazy"><figcaption>The pool under a blue sky</figcaption></figure>
-      <figure class="reveal"><img src="assets/photos/pool-window-view.jpg" alt="The swimming pool at Happy Dayz Lounge seen through a window, with the garden and gazebo" loading="lazy"><figcaption>The pool and garden, seen from inside</figcaption></figure>
-      <figure class="reveal"><img src="assets/photos/exterior-wide-front.jpg" alt="The front of Happy Dayz Lounge in Tamale, with the lounge building, balconies and entrance" loading="lazy"><figcaption>The front of the venue</figcaption></figure>
-    </div>
-    <p class="note reveal">All photographs on this page are real photographs of Happy Dayz Lounge.</p>
+    <p class="note">All photographs on this page are real photographs of Happy Dayz Lounge.</p>
   </div></section>
 
+  <section class="section alt"><div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow">Garden &amp; Park</p><h2>The garden and park spaces</h2><p>Grass terraces, a gazebo, shaded seating and open space around the pool — room to relax, gather and take photos.</p><div class="terra-rule"></div></div>
+    <div class="food-row" style="margin-top:0">
+      <figure class="reveal"><img src="assets/images/pool-window-view.webp" alt="The pool, garden lawn and gazebo at Happy Dayz Lounge, seen from above" loading="lazy"><figcaption>The <b>garden lawn and gazebo</b> beside the pool</figcaption></figure>
+      <figure class="reveal"><img src="assets/images/05-terrace-chairs.webp" alt="Guests relaxing on the grass terrace at Happy Dayz Lounge" loading="lazy"><figcaption>Guests relaxing on the <b>grass terrace</b></figcaption></figure>
+      <figure class="reveal"><img src="assets/images/09-garden-terrace.webp" alt="The artificial-grass garden terrace with seating at Happy Dayz Lounge" loading="lazy"><figcaption>The <b>garden terrace</b> seating</figcaption></figure>
+      <figure class="reveal"><img src="assets/images/11-canopy-pool.webp" alt="Guests under the canopy by the pool at Happy Dayz Lounge" loading="lazy"><figcaption>Shade under the <b>canopy</b> by the pool</figcaption></figure>
+      <figure class="reveal"><img src="assets/images/pool-blue-sky-wide.webp" alt="The pool and garden at Happy Dayz Lounge under a blue sky" loading="lazy"><figcaption>The <b>pool and garden</b> under a blue sky</figcaption></figure>
+    </div>
+  </div></section>
+
+</section>
 </main>
 <footer class="site-footer"><div class="wrap foot-grid">
       <div>
-        <a class="wordmark" href="index.html"><span class="h-mark">H</span>APPY DAYZ <span style="letter-spacing:.1em">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
-        <p style="margin-top:16px" class="js-venue-desc">A lounge, restaurant, pool bar and nightclub in Tamale — good times, great food and unforgettable moments, with a swimming pool, garden spaces and a football pitch.</p>
+        <a class="wordmark" href="index.html" data-page="home"><span class="h-mark">H</span>APPY DAYZ <span class="lounge-mark">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
+        <p style="margin-top:16px">A lounge, restaurant, pool bar, hookah lounge and nightclub in Tamale — good times, great food and unforgettable moments, with a swimming pool, garden and park spaces, photo-shoot spots and a football pitch.</p>
         <div class="socials">
           <a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener" aria-label="Happy Dayz Lounge on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
           <a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener" aria-label="Happy Dayz Lounge on Facebook (page)" style="font-family:var(--sans);font-size:.8rem;width:auto;padding:0 12px;border-radius:999px">Facebook</a>
@@ -94,36 +97,36 @@
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="experiences.html">Experiences</a></li>
-          <li><a href="dining.html">Dining</a></li>
-          <li><a href="football.html">Football Pitch</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="index.html" data-page="home">Home</a></li>
+          <li><a href="dining.html" data-page="dining">Order Food</a></li>
+          <li><a href="football.html" data-page="football">Football Pitch</a></li>
+          <li><a href="experiences.html" data-page="experiences">Experiences</a></li>
+          <li><a href="events.html" data-page="events">Events</a></li>
+          <li><a href="about.html" data-page="about">About Us</a></li>
+          <li><a href="gallery.html" data-page="gallery">Gallery</a></li>
+          <li><a href="contact.html" data-page="contact">Contact Us</a></li>
         </ul>
       </div>
       <div>
         <h4>Experiences</h4>
         <ul>
-          <li><a href="experiences.html">Lounge</a></li>
-          <li><a href="experiences.html">Restaurant &amp; Dining</a></li>
-          <li><a href="experiences.html">Swimming Pool</a></li>
-          <li><a href="football.html">Football Pitch</a></li>
-          <li><a href="experiences.html">Garden &amp; Social Spaces</a></li>
-          <li><a href="experiences.html">Hookah Lounge</a></li>
-          <li><a href="experiences.html">Photo Shoots</a></li>
-          <li><a href="experiences.html">Nightlife &amp; Entertainment</a></li>
-          <li><a href="experiences.html">Sports &amp; Recreation</a></li>
+          <li><a href="experiences.html" data-page="experiences">Lounge</a></li>
+          <li><a href="experiences.html" data-page="experiences">Restaurant &amp; Dining</a></li>
+          <li><a href="experiences.html" data-page="experiences">Swimming Pool</a></li>
+          <li><a href="football.html" data-page="football">Football Pitch</a></li>
+          <li><a href="experiences.html" data-page="experiences">Garden &amp; Social Spaces</a></li>
+          <li><a href="experiences.html" data-page="experiences">Nightlife &amp; Entertainment</a></li>
+          <li><a href="experiences.html" data-page="experiences">Sports &amp; Recreation</a></li>
+          <li><a href="experiences.html" data-page="experiences">Hookah Lounge</a></li>
+          <li><a href="experiences.html" data-page="experiences">Photo Shoots</a></li>
         </ul>
       </div>
       <div>
         <h4>Contact</h4>
         <ul>
-          <li class="js-venue-location">Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</li>
-          <li><a class="js-venue-phone" href="tel:0530773301">053 077 3301</a> (venue)</li>
-          <li><a class="js-pitch-phone" href="tel:0596517928">059 651 7928</a> (pitch bookings)</li>
+          <li>Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</li>
+          <li><a href="tel:0530773301">053 077 3301 (venue)</a></li>
+          <li><a href="tel:0596517928">059 651 7928 (pitch bookings)</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener">Facebook</a></li>
           <li>Opening hours to be confirmed — please call us</li>
         </ul>
@@ -131,9 +134,18 @@
     </div>
     <div class="foot-bottom"><div class="wrap">
       <span>&copy; <span id="year">2026</span> Happy Dayz Lounge, Tamale. All rights reserved.</span>
-      <span><a href="https://maps.app.goo.gl/p6omhWswozaVAtBa8" target="_blank" rel="noopener">Get Directions</a> &nbsp;&middot;&nbsp; <a href="admin.html">Staff login</a></span>
+      <span><a href="https://maps.app.goo.gl/p6omhWswozaVAtBa8" target="_blank" rel="noopener">Get Directions</a> &nbsp;&middot;&nbsp; <a href="admin.html" data-page="admin">Staff login</a></span>
     </div></div></footer>
-    <a class="wa-float" href="#" data-wa data-wa-msg="Hello Happy Dayz Lounge!" aria-label="Chat with Happy Dayz Lounge on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 24.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.6 1.2 1.2-4.4-.3-.4C5.4 20.7 4.9 19 4.9 17.3 4.9 11.2 9.9 6.2 16 6.2S27.1 11.2 27.1 17.3 22.1 27.5 16 27.5zm6.3-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.6 5.7 5 3.4 1.4 3.4 1 4 .9.6-.1 2-0.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg></a>
-    <script src="assets/js/happydayz-store.js"></script>
-    <script src="assets/js/site.js"></script>
-</body></html>
+<div class="cart-bar" id="cartBar"><button class="btn" type="button" id="cartBarBtn">View your order</button></div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+<a class="wa-float" href="#" data-wa data-wa-msg="Hello Happy Dayz Lounge!" aria-label="Chat with Happy Dayz Lounge on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 24.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.6 1.2 1.2-4.4-.3-.4C5.4 20.7 4.9 19 4.9 17.3 4.9 11.2 9.9 6.2 16 6.2S27.1 11.2 27.1 17.3 22.1 27.5 16 27.5zm6.3-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.6 5.7 5 3.4 1.4 3.4 1 4 .9.6-.1 2-0.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg></a>
+<script src="assets/js/leaflet.js"></script>
+
+
+
+
+
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

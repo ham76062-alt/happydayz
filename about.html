@@ -1,51 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Us — Happy Dayz Lounge, Tamale</title>
-<meta name="description" content="About Happy Dayz Lounge in Tamale — a lounge, restaurant, pool bar and nightclub at Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="About Us — Happy Dayz Lounge, Tamale">
-<meta property="og:description" content="About Happy Dayz Lounge in Tamale — a lounge, restaurant, pool bar and nightclub at Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli.">
-<meta property="og:site_name" content="Happy Dayz Lounge">
-<meta name="theme-color" content="#12100e">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>About — Happy Dayz Lounge</title>
+<meta name="description" content="Happy Dayz Lounge in Tamale — a lounge, restaurant, pool bar, hookah lounge and nightclub with a swimming pool, garden and park spaces, photo-shoot spots and a football pitch. Good times. Great food. Unforgettable moments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/leaflet.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
-      <span class="js-venue-location">Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</span>
-      <span class="tb-right"><span><a class="js-venue-phone" href="tel:0530773301">053 077 3301</a></span><span>Pitch bookings: <a class="js-pitch-phone" href="tel:0596517928">059 651 7928</a></span></span>
+      <span>Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</span>
+      <span class="tb-right"><span><a href="tel:0530773301">Order food: 053 077 3301</a></span><span><a href="tel:0596517928">Pitch bookings: 059 651 7928</a></span></span>
     </div></div>
     <header class="site-header"><div class="wrap">
-      <a class="wordmark" href="index.html"><span class="h-mark">H</span>APPY DAYZ <span style="letter-spacing:.1em">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
+      <a class="wordmark" href="index.html" data-page="home"><span class="h-mark">H</span>APPY DAYZ <span class="lounge-mark">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html" class="active">About</a><a href="experiences.html">Experiences</a><a href="dining.html">Dining</a><a href="football.html">Football Pitch</a><a href="events.html">Events</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a class="btn" href="football.html#book">Book the Pitch</a></nav>
+      <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-page="home">Home</a><a href="dining.html" data-page="dining">Order Food</a><a href="football.html" data-page="football">Football Pitch</a><a href="experiences.html" data-page="experiences">Experiences</a><a href="events.html" data-page="events">Events</a><a href="about.html" data-page="about">About</a><a href="gallery.html" data-page="gallery">Gallery</a><a href="contact.html" data-page="contact">Contact</a><a class="btn" href="dining.html#order" data-page="dining">Order Food</a></nav>
     </div></header>
 <main>
+<section class="page active" id="page-about" data-title="About — Happy Dayz Lounge">
 <section class="page-hero"><div class="wrap">
     <p class="eyebrow">About Us</p>
     <h1>About Happy Dayz Lounge</h1>
-    <p>A lounge, restaurant, pool bar and nightclub in Tamale — good times, great food and unforgettable moments.</p>
+    <p>A lounge, restaurant, pool bar, hookah lounge and nightclub in Tamale — good times, great food and unforgettable moments.</p>
   </div></section>
 <section class="section"><div class="wrap split">
-    <div class="img-frame reveal"><img src="assets/photos/exterior-wide-front.jpg" alt="The front of Happy Dayz Lounge in Tamale, with the lounge building, balconies and entrance" loading="lazy"></div>
+    <div class="img-frame reveal"><img src="assets/images/03-exterior-building.webp" alt="The two-storey Happy Dayz Lounge building in Tamale" loading="lazy"></div>
     <div class="reveal">
       <p class="eyebrow">Who we are</p>
       <h2>A happy place in North Kanvilli</h2>
-      <p>Happy Dayz Lounge is a lounge, restaurant, pool bar and nightclub in Tamale, in the Northern Region of Ghana. You will find it at Basic Needs Junction, opposite the UDS Tamale Campus Entrance, in North Kanvilli.</p>
-      <p>It is one venue with many sides: a lounge to relax in, a restaurant serving local favourites, a swimming pool with outdoor leisure areas, garden and social spaces, and a football pitch you can book by the hour.</p>
+      <p>Happy Dayz Lounge is a lounge, restaurant, pool bar, hookah lounge and nightclub in Tamale, in the Northern Region of Ghana. You will find it at Basic Needs Junction, opposite the UDS Tamale Campus Entrance, in North Kanvilli.</p>
+      <p>It is one venue with many sides: a lounge to relax in, a restaurant serving local favourites, a swimming pool with outdoor leisure areas, garden and park spaces, hookah on the terrace, spots people use for photo shoots, and a football pitch you can book by the hour.</p>
       <p>By night, the venue comes alive as a nightclub and entertainment spot — the place in Tamale for evenings with friends, music and events.</p>
       <ul class="check-list">
-        <li>Lounge, restaurant, pool bar and nightclub</li>
+        <li>Lounge, restaurant, pool bar, hookah lounge and nightclub</li>
         <li>Swimming pool and outdoor leisure areas</li>
-        <li>football pitch, bookable by the hour</li>
-        <li>Garden and social spaces for gatherings</li>
+        <li>Football pitch, bookable by the hour</li>
+        <li>Garden and park spaces for gatherings</li>
+        <li>Photo shoots by the murals, pool and garden</li>
       </ul>
     </div>
   </div></section>
@@ -59,11 +57,8 @@
     <div class="prose reveal">
       <h2>What you will find here</h2>
       <p>Happy Dayz Lounge brings together the things people in Tamale look for in a good day out: a pool to cool off in, food worth sitting down for, a pitch to play on, and a lounge to end the evening in. The venue is rated <b>4.2 out of 5 from 75 Google reviews</b>.</p>
-      <figure class="reveal" style="margin:28px 0;border-radius:12px;overflow:hidden"><img src="assets/photos/front-ghana-flag-2.jpg" alt="The Ghana flag being hung from the upper balcony at the front of Happy Dayz Lounge" loading="lazy" style="width:100%"><figcaption style="color:var(--muted);font-size:.88rem;padding:12px 4px 0;text-align:center">The Ghana flag being hung from the upper balcony</figcaption></figure>
-      <h2>Meet the team</h2>
-      <figure class="reveal" style="margin:28px 0;border-radius:12px;overflow:hidden"><img src="assets/photos/staff-waitresses.jpg" alt="Seven waitresses in grey uniforms posing in the dining area at Happy Dayz Lounge" loading="lazy" style="width:100%"><figcaption style="color:var(--muted);font-size:.88rem;padding:12px 4px 0;text-align:center">The Happy Dayz team</figcaption></figure>
       <h2>Find us</h2>
-      <p>Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale. Plus code 947F+XF Tamale. Call <a class="js-venue-phone" href="tel:0530773301">053 077 3301</a> for the venue, or <a class="js-pitch-phone" href="tel:0596517928">059 651 7928</a> for pitch bookings.</p>
+      <p>Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale. Plus code 947F+XF Tamale. Call <a href="tel:0530773301">053 077 3301</a> for the venue, or <a href="tel:0596517928">059 651 7928</a> for pitch bookings.</p>
     </div>
     <div class="tbc-box reveal">
       <h3>Still to be confirmed</h3>
@@ -75,13 +70,22 @@
         <li>Upcoming events</li>
       </ul>
     </div>
+    <div class="reveal" style="margin-top:56px;text-align:center">
+      <p class="eyebrow">Meet the team</p>
+      <h2 style="margin:10px 0 22px">The people who look after you</h2>
+      <figure style="margin:0 auto;max-width:760px">
+        <img src="assets/images/staff-waitresses.webp" alt="Seven waitresses in grey uniforms posing together in the dining area at Happy Dayz Lounge" loading="lazy" style="width:100%;border-radius:var(--radius);box-shadow:var(--shadow)">
+        <figcaption class="note" style="margin-top:14px">The Happy Dayz team</figcaption>
+      </figure>
+    </div>
   </div></section>
 
+</section>
 </main>
 <footer class="site-footer"><div class="wrap foot-grid">
       <div>
-        <a class="wordmark" href="index.html"><span class="h-mark">H</span>APPY DAYZ <span style="letter-spacing:.1em">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
-        <p style="margin-top:16px" class="js-venue-desc">A lounge, restaurant, pool bar and nightclub in Tamale — good times, great food and unforgettable moments, with a swimming pool, garden spaces and a football pitch.</p>
+        <a class="wordmark" href="index.html" data-page="home"><span class="h-mark">H</span>APPY DAYZ <span class="lounge-mark">LOUNGE</span><small>TAMALE &middot; GHANA</small></a>
+        <p style="margin-top:16px">A lounge, restaurant, pool bar, hookah lounge and nightclub in Tamale — good times, great food and unforgettable moments, with a swimming pool, garden and park spaces, photo-shoot spots and a football pitch.</p>
         <div class="socials">
           <a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener" aria-label="Happy Dayz Lounge on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>
           <a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener" aria-label="Happy Dayz Lounge on Facebook (page)" style="font-family:var(--sans);font-size:.8rem;width:auto;padding:0 12px;border-radius:999px">Facebook</a>
@@ -90,36 +94,36 @@
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="experiences.html">Experiences</a></li>
-          <li><a href="dining.html">Dining</a></li>
-          <li><a href="football.html">Football Pitch</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="index.html" data-page="home">Home</a></li>
+          <li><a href="dining.html" data-page="dining">Order Food</a></li>
+          <li><a href="football.html" data-page="football">Football Pitch</a></li>
+          <li><a href="experiences.html" data-page="experiences">Experiences</a></li>
+          <li><a href="events.html" data-page="events">Events</a></li>
+          <li><a href="about.html" data-page="about">About Us</a></li>
+          <li><a href="gallery.html" data-page="gallery">Gallery</a></li>
+          <li><a href="contact.html" data-page="contact">Contact Us</a></li>
         </ul>
       </div>
       <div>
         <h4>Experiences</h4>
         <ul>
-          <li><a href="experiences.html">Lounge</a></li>
-          <li><a href="experiences.html">Restaurant &amp; Dining</a></li>
-          <li><a href="experiences.html">Swimming Pool</a></li>
-          <li><a href="football.html">Football Pitch</a></li>
-          <li><a href="experiences.html">Garden &amp; Social Spaces</a></li>
-          <li><a href="experiences.html">Hookah Lounge</a></li>
-          <li><a href="experiences.html">Photo Shoots</a></li>
-          <li><a href="experiences.html">Nightlife &amp; Entertainment</a></li>
-          <li><a href="experiences.html">Sports &amp; Recreation</a></li>
+          <li><a href="experiences.html" data-page="experiences">Lounge</a></li>
+          <li><a href="experiences.html" data-page="experiences">Restaurant &amp; Dining</a></li>
+          <li><a href="experiences.html" data-page="experiences">Swimming Pool</a></li>
+          <li><a href="football.html" data-page="football">Football Pitch</a></li>
+          <li><a href="experiences.html" data-page="experiences">Garden &amp; Social Spaces</a></li>
+          <li><a href="experiences.html" data-page="experiences">Nightlife &amp; Entertainment</a></li>
+          <li><a href="experiences.html" data-page="experiences">Sports &amp; Recreation</a></li>
+          <li><a href="experiences.html" data-page="experiences">Hookah Lounge</a></li>
+          <li><a href="experiences.html" data-page="experiences">Photo Shoots</a></li>
         </ul>
       </div>
       <div>
         <h4>Contact</h4>
         <ul>
-          <li class="js-venue-location">Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</li>
-          <li><a class="js-venue-phone" href="tel:0530773301">053 077 3301</a> (venue)</li>
-          <li><a class="js-pitch-phone" href="tel:0596517928">059 651 7928</a> (pitch bookings)</li>
+          <li>Basic Needs Junction, opposite UDS Tamale Campus Entrance, North Kanvilli, Tamale</li>
+          <li><a href="tel:0530773301">053 077 3301 (venue)</a></li>
+          <li><a href="tel:0596517928">059 651 7928 (pitch bookings)</a></li>
           <li><a href="https://www.facebook.com/profile.php?id=100090971930327" target="_blank" rel="noopener">Facebook</a></li>
           <li>Opening hours to be confirmed — please call us</li>
         </ul>
@@ -127,9 +131,18 @@
     </div>
     <div class="foot-bottom"><div class="wrap">
       <span>&copy; <span id="year">2026</span> Happy Dayz Lounge, Tamale. All rights reserved.</span>
-      <span><a href="https://maps.app.goo.gl/p6omhWswozaVAtBa8" target="_blank" rel="noopener">Get Directions</a> &nbsp;&middot;&nbsp; <a href="admin.html">Staff login</a></span>
+      <span><a href="https://maps.app.goo.gl/p6omhWswozaVAtBa8" target="_blank" rel="noopener">Get Directions</a> &nbsp;&middot;&nbsp; <a href="admin.html" data-page="admin">Staff login</a></span>
     </div></div></footer>
-    <a class="wa-float" href="#" data-wa data-wa-msg="Hello Happy Dayz Lounge!" aria-label="Chat with Happy Dayz Lounge on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 24.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.6 1.2 1.2-4.4-.3-.4C5.4 20.7 4.9 19 4.9 17.3 4.9 11.2 9.9 6.2 16 6.2S27.1 11.2 27.1 17.3 22.1 27.5 16 27.5zm6.3-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.6 5.7 5 3.4 1.4 3.4 1 4 .9.6-.1 2-0.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg></a>
-    <script src="assets/js/happydayz-store.js"></script>
-    <script src="assets/js/site.js"></script>
-</body></html>
+<div class="cart-bar" id="cartBar"><button class="btn" type="button" id="cartBarBtn">View your order</button></div>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+<a class="wa-float" href="#" data-wa data-wa-msg="Hello Happy Dayz Lounge!" aria-label="Chat with Happy Dayz Lounge on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.5 6 1.5h.3c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 24.5c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.6 1.2 1.2-4.4-.3-.4C5.4 20.7 4.9 19 4.9 17.3 4.9 11.2 9.9 6.2 16 6.2S27.1 11.2 27.1 17.3 22.1 27.5 16 27.5zm6.3-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.8-1-2.5-.3-.6-.5-.6-.8-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.6 5.7 5 3.4 1.4 3.4 1 4 .9.6-.1 2-0.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.7-.4z"/></svg></a>
+<script src="assets/js/leaflet.js"></script>
+
+
+
+
+
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
